@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Enterprise Multi-Account CI/CD Demo</title>
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: #0f172a;
+      color: #f8fafc;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      margin: 0;
+    }
+    .card {
+      background: #1e293b;
+      border: 1px solid #334155;
+      border-radius: 12px;
+      padding: 2.5rem;
+      max-width: 560px;
+      box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.4);
+    }
+    .badge {
+      display: inline-block;
+      background: #0284c7;
+      color: #fff;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 0.25rem 0.75rem;
+      border-radius: 999px;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+    h1 { margin-top: 1rem; font-size: 1.65rem; }
+    p { color: #cbd5e1; line-height: 1.6; }
+    .meta {
+      margin-top: 1.5rem;
+      padding-top: 1rem;
+      border-top: 1px solid #334155;
+      font-size: 0.85rem;
+      color: #94a3b8;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <span class="badge">AWS Hub-and-Spoke CodePipeline</span>
+    <h1>Deployed via Cross-Account CI/CD</h1>
+    <p>
+      Built once in the <strong>Tooling</strong> account (837982548697), encrypted with a
+      Customer-Managed KMS Key, and promoted across <strong>NonProd</strong> and
+      <strong>Prod</strong> via CloudFormation Change Sets.
+    </p>
+    <div class="meta">Version: 1.0.0 | Region: eu-west-1</div>
+  </div>
+</body>
+</html>
