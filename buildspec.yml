@@ -1,0 +1,26 @@
+version: 0.2
+
+phases:
+  install:
+    runtime-versions:
+      python: 3.12
+    commands:
+      - pip install --quiet cfn-lint
+  pre_build:
+    commands:
+      - echo "Running static CloudFormation linting..."
+      - cfn-lint infra/app-stack.yaml
+      - echo "Verifying HTML entrypoint exists..."
+      - test -f site/index.html
+  build:
+    commands:
+      - echo "Packaging immutable build artifacts..."
+      - mkdir -p dist/site dist/infra
+      - cp site/index.html dist/site/index.html
+      - cp infra/app-stack.yaml dist/infra/app-stack.yaml
+      - echo "Build completed at $(date -u +%Y-%m-%dT%H:%M:%SZ)" > dist/site/build-manifest.txt
+
+artifacts:
+  base-directory: dist
+  files:
+    - "**/*"
